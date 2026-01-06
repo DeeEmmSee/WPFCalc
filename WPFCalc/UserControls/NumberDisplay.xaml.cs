@@ -146,5 +146,30 @@ namespace WPFCalc.UserControls
                     break;
             }
         }
+
+        public void SetChar(char ch)
+        {
+            switch (ch)
+            {
+                case 'E':
+                    a.Visibility = Visibility.Visible;
+                    b.Visibility = Visibility.Hidden;
+                    c.Visibility = Visibility.Hidden;
+                    d.Visibility = Visibility.Visible;
+                    e.Visibility = Visibility.Visible;
+                    f.Visibility = Visibility.Visible;
+                    g.Visibility = Visibility.Visible;
+                    break;
+                case 'R':
+                    a.Visibility = Visibility.Visible;
+                    b.Visibility = Visibility.Visible;
+                    c.Visibility = Visibility.Visible;
+                    d.Visibility = Visibility.Hidden;
+                    e.Visibility = Visibility.Visible;
+                    f.Visibility = Visibility.Visible;
+                    g.Visibility = Visibility.Visible;
+                    break;
+            }
+        }
     }
 }

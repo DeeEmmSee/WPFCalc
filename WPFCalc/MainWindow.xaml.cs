@@ -226,8 +226,11 @@ namespace WPFCalc
                             resultNumber = previousNumber / curNum; 
                         break;
                 }
-
+                
+                // If more than 11 chars
                 displayNumber = resultNumber.ToString();
+                
+                
             }
             else
             {
@@ -235,7 +238,22 @@ namespace WPFCalc
                 displayNumber = "";
             }
 
-            UpdateDisplay();
+            if (displayNumber.Length > 11)
+            {
+                ((NumberDisplay)this.FindName("Number11")).ResetNumber();
+                ((NumberDisplay)this.FindName("Number10")).ResetNumber();
+                ((NumberDisplay)this.FindName("Number9")).ResetNumber();
+                ((NumberDisplay)this.FindName("Number8")).ResetNumber();
+                ((NumberDisplay)this.FindName("Number7")).ResetNumber();
+                ((NumberDisplay)this.FindName("Number6")).ResetNumber();
+                ((NumberDisplay)this.FindName("Number5")).ResetNumber();
+                ((NumberDisplay)this.FindName("Number4")).ResetNumber();
+                ((NumberDisplay)this.FindName("Number3")).SetChar('E');
+                ((NumberDisplay)this.FindName("Number2")).SetChar('R');
+                ((NumberDisplay)this.FindName("Number1")).SetChar('R');
+            }
+            else
+                UpdateDisplay();
         }
 
         private void UpdateDisplay()
